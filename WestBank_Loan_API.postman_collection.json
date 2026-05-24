@@ -1,0 +1,872 @@
+{
+	"info": {
+		"_postman_id": "westbank-loan-system",
+		"name": "WestBank Loan System API",
+		"description": "REST API for WestBank Loan Application System with JWT Authentication",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8081/api"
+		},
+		{
+			"key": "customerToken",
+			"value": ""
+		},
+		{
+			"key": "brokerToken",
+			"value": ""
+		},
+		{
+			"key": "clerkToken",
+			"value": ""
+		},
+		{
+			"key": "supervisorToken",
+			"value": ""
+		},
+		{
+			"key": "managerToken",
+			"value": ""
+		}
+	],
+	"item": [
+		{
+			"name": "AUTH - Customer",
+			"item": [
+				{
+					"name": "Register as Customer",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    pm.test('Customer registered successfully', function() {",
+									"        var jsonData = pm.response.json();",
+									"        pm.expect(jsonData).to.have.property('id');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"customer@test.com\",\n    \"password\": \"password123\",\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"role\": \"CUSTOMER\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "register"]
+						},
+						"description": "Register a new customer"
+					},
+					"response": []
+				},
+				{
+					"name": "Login as Customer",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('customerToken', jsonData.token);",
+									"    pm.test('Customer login successful', function() {",
+									"        pm.expect(jsonData).to.have.property('token');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"customer@test.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "login"]
+						},
+						"description": "Login as customer"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "AUTH - Broker",
+			"item": [
+				{
+					"name": "Register as Broker",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    pm.test('Broker registered successfully', function() {",
+									"        var jsonData = pm.response.json();",
+									"        pm.expect(jsonData).to.have.property('id');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"broker@westbank.com\",\n    \"password\": \"password123\",\n    \"firstName\": \"Bob\",\n    \"lastName\": \"Broker\",\n    \"role\": \"BROKER\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "register"]
+						},
+						"description": "Register a new broker"
+					},
+					"response": []
+				},
+				{
+					"name": "Login as Broker",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('brokerToken', jsonData.token);",
+									"    pm.test('Broker login successful', function() {",
+									"        pm.expect(jsonData).to.have.property('token');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"broker@westbank.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "login"]
+						},
+						"description": "Login as broker"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "AUTH - Clerk",
+			"item": [
+				{
+					"name": "Register as Clerk",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    pm.test('Clerk registered successfully', function() {",
+									"        var jsonData = pm.response.json();",
+									"        pm.expect(jsonData).to.have.property('id');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"clerk@westbank.com\",\n    \"password\": \"password123\",\n    \"firstName\": \"Charlie\",\n    \"lastName\": \"Clerk\",\n    \"role\": \"CLERK\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "register"]
+						},
+						"description": "Register a new clerk"
+					},
+					"response": []
+				},
+				{
+					"name": "Login as Clerk",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('clerkToken', jsonData.token);",
+									"    pm.test('Clerk login successful', function() {",
+									"        pm.expect(jsonData).to.have.property('token');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"clerk@westbank.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "login"]
+						},
+						"description": "Login as clerk"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "AUTH - Supervisor",
+			"item": [
+				{
+					"name": "Register as Supervisor",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    pm.test('Supervisor registered successfully', function() {",
+									"        var jsonData = pm.response.json();",
+									"        pm.expect(jsonData).to.have.property('id');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"supervisor@westbank.com\",\n    \"password\": \"password123\",\n    \"firstName\": \"Sarah\",\n    \"lastName\": \"Supervisor\",\n    \"role\": \"SUPERVISOR\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "register"]
+						},
+						"description": "Register a new supervisor"
+					},
+					"response": []
+				},
+				{
+					"name": "Login as Supervisor",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('supervisorToken', jsonData.token);",
+									"    pm.test('Supervisor login successful', function() {",
+									"        pm.expect(jsonData).to.have.property('token');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"supervisor@westbank.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "login"]
+						},
+						"description": "Login as supervisor"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "AUTH - Manager",
+			"item": [
+				{
+					"name": "Register as Manager",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    pm.test('Manager registered successfully', function() {",
+									"        var jsonData = pm.response.json();",
+									"        pm.expect(jsonData).to.have.property('id');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"manager@westbank.com\",\n    \"password\": \"password123\",\n    \"firstName\": \"Diana\",\n    \"lastName\": \"Manager\",\n    \"role\": \"MANAGER\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "register"]
+						},
+						"description": "Register a new manager"
+					},
+					"response": []
+				},
+				{
+					"name": "Login as Manager",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('managerToken', jsonData.token);",
+									"    pm.test('Manager login successful', function() {",
+									"        pm.expect(jsonData).to.have.property('token');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"manager@westbank.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["auth", "login"]
+						},
+						"description": "Login as manager"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Customer Operations",
+			"item": [
+				{
+					"name": "Create Loan Application",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    pm.test('Loan application created successfully', function() {",
+									"        var jsonData = pm.response.json();",
+									"        pm.expect(jsonData).to.have.property('id');",
+									"        pm.expect(jsonData.status).to.be.eql('INITIALIZED');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{customerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"loanReason\": \"Home Purchase\",\n    \"propertyType\": \"HOUSE\",\n    \"address\": \"123 Main Street, New York\",\n    \"purchasePrice\": 500000,\n    \"loanAmount\": 400000,\n    \"loanTermMonths\": 360,\n    \"dataAccessConsent\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/loans",
+							"host": ["{{baseUrl}}"],
+							"path": ["loans"]
+						},
+						"description": "Create a new loan application"
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Loan Applications",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function() {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test('Response is an array', function() {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{customerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/loans",
+							"host": ["{{baseUrl}}"],
+							"path": ["loans"]
+						},
+						"description": "Get all loan applications for the current customer"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Loan Application by ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{customerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/loans/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["loans", "1"]
+						},
+						"description": "Get a specific loan application by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Sign Contract",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{customerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/loans/1/customer-sign?sign=true",
+							"host": ["{{baseUrl}}"],
+							"path": ["loans", "1", "customer-sign"],
+							"query": [
+								{
+									"key": "sign",
+									"value": "true"
+								}
+							]
+						},
+						"description": "Sign (or cancel) an approved loan contract. Use sign=false to cancel."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Broker Operations",
+			"item": [
+				{
+					"name": "Get Initialized Loans",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{brokerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/broker/loans",
+							"host": ["{{baseUrl}}"],
+							"path": ["broker", "loans"]
+						},
+						"description": "Get all loans with INITIALIZED status awaiting broker acceptance"
+					},
+					"response": []
+				},
+				{
+					"name": "Accept Loan Application",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{brokerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/broker/loans/1/accept",
+							"host": ["{{baseUrl}}"],
+							"path": ["broker", "loans", "1", "accept"]
+						},
+						"description": "Accept a loan application, changing status from INITIALIZED to UNDER_CONSIDERATION"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Clerk Operations",
+			"item": [
+				{
+					"name": "Get Under Consideration Loans",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clerkToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/clerk/loans",
+							"host": ["{{baseUrl}}"],
+							"path": ["clerk", "loans"]
+						},
+						"description": "Get all loans with UNDER_CONSIDERATION status"
+					},
+					"response": []
+				},
+				{
+					"name": "Process Loan Application",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{clerkToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/clerk/loans/1/process",
+							"host": ["{{baseUrl}}"],
+							"path": ["clerk", "loans", "1", "process"]
+						},
+						"description": "Process a loan application. HOUSE properties go to MANAGER for review, others are auto-approved."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Supervisor Operations",
+			"item": [
+				{
+					"name": "Get Under Consideration Loans",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{supervisorToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/clerk/loans",
+							"host": ["{{baseUrl}}"],
+							"path": ["clerk", "loans"]
+						},
+						"description": "Get all loans with UNDER_CONSIDERATION status"
+					},
+					"response": []
+				},
+				{
+					"name": "Process Loan Application",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{supervisorToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/clerk/loans/1/process",
+							"host": ["{{baseUrl}}"],
+							"path": ["clerk", "loans", "1", "process"]
+						},
+						"description": "Process a loan application. HOUSE properties go to MANAGER for review, others are auto-approved."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Manager Operations",
+			"item": [
+				{
+					"name": "Get Worthiness Analysis Loans",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{managerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/manager/loans",
+							"host": ["{{baseUrl}}"],
+							"path": ["manager", "loans"]
+						},
+						"description": "Get all high-risk loans requiring manager review (WORTHINESS_ANALYSIS status)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Accepted Loans",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{managerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/manager/accepted-loans",
+							"host": ["{{baseUrl}}"],
+							"path": ["manager", "accepted-loans"]
+						},
+						"description": "Get all loans that have been signed by customers (ACCEPTED status)"
+					},
+					"response": []
+				},
+				{
+					"name": "Manager Decision",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{managerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/manager/loans/1/decision?approve=true",
+							"host": ["{{baseUrl}}"],
+							"path": ["manager", "loans", "1", "decision"],
+							"query": [
+								{
+									"key": "approve",
+									"value": "true"
+								}
+							]
+						},
+						"description": "Make a decision on a high-risk loan. Use approve=true to approve, approve=false to reject."
+					},
+					"response": []
+				},
+				{
+					"name": "Sign Contract",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{managerToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/manager/loans/1/sign",
+							"host": ["{{baseUrl}}"],
+							"path": ["manager", "loans", "1", "sign"]
+						},
+						"description": "Countersign a customer-signed contract to complete the loan settlement"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
